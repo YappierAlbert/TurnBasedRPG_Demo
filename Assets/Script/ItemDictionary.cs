@@ -1,0 +1,36 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ItemDictionary : MonoBehaviour
+{
+    public List<Item> itemPrefabs;
+    private Dictionary<int, GameObject> itemDictionary;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        itemDictionary = new Dictionary<int, GameObject>();
+
+        for (int i = 0; i < itemPrefabs.Count; i++)
+        {
+            if (itemPrefabs[i].Id != null)
+            {
+                itemPrefabs[i].Id = i + 1;
+            }
+        }
+
+        foreach (var item in itemPrefabs)
+        {
+            itemDictionary[item.Id] = item.gameObject;
+        }
+    }
+    public GameObject GetItemPrefab(int itemID)
+    {
+        itemDictionary.TryGetValue(itemID, out GameObject prefab);
+        if(prefab == null)
+        {
+            Debug.LogWarning($"Item dengan id {itemID} tidak ditemukan");
+        }
+        return prefab;
+    }
+}
